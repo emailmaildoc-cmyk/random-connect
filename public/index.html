@@ -1,0 +1,61 @@
+ 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Random Connect — meet and chat with new people anonymously. No login required.">
+  <meta name="theme-color" content="#6657e8">
+  <title>Random Connect — Meet Someone New</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span> Random Connect</a>
+    <div class="top-note" data-i18n="noLogin">No login required</div>
+    <button id="langBtn" class="lang-btn" type="button">বাংলা</button>
+  </header>
+  <main class="shell">
+    <section id="welcome" class="welcome panel">
+      <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">A new conversation is one click away</span></div>
+      <h1 data-i18n="headline">Meet someone.<br><span>Start a conversation.</span></h1>
+      <p class="intro" data-i18n="intro">Chat with a random stranger from anywhere. No account, no profile — just a conversation.</p>
+      <div class="settings">
+        <label><span data-i18n="yourGender">I am</span>
+          <select id="gender">
+            <option value="male" data-i18n="male">Male</option>
+            <option value="female" data-i18n="female">Female</option>
+            <option value="other" data-i18n="other">Other / Prefer not to say</option>
+          </select>
+        </label>
+        <label><span data-i18n="matchWith">Chat with</span>
+          <select id="preference">
+            <option value="any" data-i18n="any">Anyone</option>
+            <option value="male" data-i18n="men">Men</option>
+            <option value="female" data-i18n="women">Women</option>
+            <option value="other" data-i18n="other">Other</option>
+          </select>
+        </label>
+      </div>
+      <label class="age-check"><input id="age" type="checkbox"><span data-i18n="age">I confirm that I am 18 years old or above.</span></label>
+      <button id="startBtn" class="primary" type="button"><span data-i18n="start">Start chatting</span><span>→</span></button>
+      <p id="startError" class="error" aria-live="polite"></p>
+      <div class="trust-row"><span>✦ <span data-i18n="anonymous">Anonymous</span></span><span>✦ <span data-i18n="simple">Simple & free</span></span><span>✦ <span data-i18n="instant">Real-time chat</span></span></div>
+    </section>
+    <section id="chat" class="chat-panel panel hidden">
+      <div class="chat-head">
+        <div class="stranger"><div class="avatar">?</div><div><strong data-i18n="stranger">Stranger</strong><small id="status" data-i18n="connecting">Connecting…</small></div></div>
+        <div class="chat-actions"><button id="reportBtn" class="subtle danger-text" type="button" data-i18n="report">Report</button><button id="endBtn" class="subtle" type="button" data-i18n="end">End</button></div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="system-message" data-i18n="welcomeChat">Welcome! Be kind and never share personal information.</div>
+      </div>
+      <div class="composer"><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Type a message…" data-i18n-placeholder="type"><button id="sendBtn" class="send" type="button" aria-label="Send">➤</button></div>
+      <div class="bottom-actions"><span data-i18n="safety">Stay anonymous. Don’t share your phone number, address or passwords.</span><button id="nextBtn" class="next" type="button" data-i18n="next">Next stranger →</button></div>
+    </section>
+    <footer><span>Random Connect</span><span data-i18n="footer">Be respectful. You can leave at any time.</span></footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
